@@ -21,6 +21,7 @@
 
 <p align="center">
   <a href="#overview">Overview</a> &nbsp; | &nbsp;
+  <a href="#architecture-framework">Architecture</a> &nbsp; | &nbsp;
   <a href="#mathematical-framework">Method</a> &nbsp; | &nbsp;
   <a href="#main-contributions">Contributions</a> &nbsp; | &nbsp;
   <a href="#numerical-validation">Validation</a> &nbsp; | &nbsp;
@@ -39,6 +40,14 @@ Derivative-based regularization extends classical coefficient shrinkage to nonli
 **Functional Elastic Net (FESL)** jointly controls feature sensitivity and spectral complexity through a columnwise group norm and a squared nuclear norm of a derivative operator defined with respect to an input probability measure. The framework recovers classical Elastic Net for scalar affine predictors and distinguishes nonlinear derivative geometries with identical total derivative energy.
 
 FESL is studied with multilayer perceptrons (MLPs) and Kolmogorov–Arnold networks (KANs) across classification and regression tasks.
+
+## Architecture framework
+
+<p align="center">
+  <img src="FESL_user_framework.png" alt="Overall Functional Elastic Net framework" width="100%">
+</p>
+
+<p align="center"><em>Overall framework of Functional Elastic Net (FESL).</em></p>
 
 ## Mathematical framework
 
@@ -66,7 +75,7 @@ Here, $e_j$ denotes a coordinate basis vector and the nonnegative coefficients c
 - Geometric bounds, equality conditions and a variational representation of the functional regularizer.
 - Exact unsmoothed minibatch bias decompositions and spectral-tail bounds, with analysis showing that smoothing can induce bias of either sign.
 - An exact reduced-Gram formulation for projection-based predictors without changing their inference architecture.
-- Numerical verification and empirical evaluation across 25 benchmark tasks, separating mathematical correctness, functional geometry and predictive performance.
+- Numerical verification and empirical evaluation across 25 real-data benchmark tasks, separating mathematical correctness, functional geometry and predictive performance.
 
 ## Numerical validation
 
@@ -83,11 +92,76 @@ These checks support numerical correctness under the tested configurations; they
 
 ## Datasets
 
-The study covers 25 benchmark tasks, including synthetic experiments, high-dimensional learning benchmarks and multi-omics classification.
+The study evaluates **25 real-data benchmark tasks**: 10 multi-omics, 8 tabular classification, 5 visual classification and 2 regression tasks. Synthetic diagnostics are separate. The following sequence follows the manuscript benchmark registry (Supplementary Appendix D). Click each dataset name to access its provider or upstream source.
 
-The ten multi-omics datasets used in the functional geometry comparison are PRAD, ROSMAP, BRCA, LIHC, GS-BRCA, GS-COAD, GS-GBM, GS-LGG, GS-OV and Pan-cancer. MADELON is used in the competing-regularizer evaluation.
+### Multi-omics classification — initial benchmark suite
 
-Dataset preparation, exact split manifests and experiment configurations are planned for the reproducibility release. Dataset providers' access and usage requirements apply.
+| Dataset (click to access) | Samples | Classes |
+| --- | ---: | ---: |
+| [PRAD](https://portal.gdc.cancer.gov/projects/TCGA-PRAD) | 250 | 2 |
+| [ROSMAP](https://adknowledgeportal.synapse.org/) | 351 | 2 |
+| [BRCA](https://github.com/txWang/MOGONET) | 875 | 5 |
+| [LIHC](https://portal.gdc.cancer.gov/projects/TCGA-LIHC) | 354 | 2 |
+| [GS-BRCA](https://huggingface.co/datasets/AIBIC/MLOmics/tree/main/Main_Dataset/Classification_datasets/GS-BRCA) | 671 | 5 |
+| [GS-COAD](https://huggingface.co/datasets/AIBIC/MLOmics/tree/main/Main_Dataset/Classification_datasets/GS-COAD) | 260 | 4 |
+| [GS-GBM](https://huggingface.co/datasets/AIBIC/MLOmics/tree/main/Main_Dataset/Classification_datasets/GS-GBM) | 244 | 5 |
+| [GS-LGG](https://huggingface.co/datasets/AIBIC/MLOmics/tree/main/Main_Dataset/Classification_datasets/GS-LGG) | 247 | 3 |
+| [GS-OV](https://huggingface.co/datasets/AIBIC/MLOmics/tree/main/Main_Dataset/Classification_datasets/GS-OV) | 284 | 4 |
+| [Pan-cancer](https://huggingface.co/datasets/AIBIC/MLOmics/tree/main/Main_Dataset/Classification_datasets/Pan-cancer) | 8,314 | 32 |
+
+The first four cohorts follow the [MOKAN study](https://github.com/hejingguang/MOKAN); their links lead to upstream data portals or a related prepared-data repository, not verified copies of the exact MOKAN matrices. The six remaining entries link directly to the [MLOmics classification directories](https://huggingface.co/datasets/AIBIC/MLOmics/tree/main/Main_Dataset/Classification_datasets). See the [MOKAN paper](https://doi.org/10.1109/JBHI.2025.3596817) and [MLOmics paper](https://doi.org/10.1038/s41597-025-05235-x) for provenance.
+
+### EXP-18 — Low-dimensional tabular classification
+
+| Dataset (click to access) | Samples | Classes |
+| --- | ---: | ---: |
+| [Banknote Authentication](https://archive.ics.uci.edu/dataset/267/banknote+authentication) | 1,372 | 2 |
+| [Ionosphere](https://archive.ics.uci.edu/dataset/52/ionosphere) | 351 | 2 |
+
+### EXP-19 — High-dimensional classification
+
+| Dataset (click to access) | Samples | Classes |
+| --- | ---: | ---: |
+| [ARCENE](https://archive.ics.uci.edu/dataset/167/arcene) | 200 | 2 |
+| [GISETTE](https://archive.ics.uci.edu/dataset/170/gisette) | 7,000 | 2 |
+| [MADELON](https://archive.ics.uci.edu/dataset/171/madelon) | 2,600 | 2 |
+
+### EXP-20 — Additional tabular classification
+
+| Dataset (click to access) | Samples | Classes |
+| --- | ---: | ---: |
+| [HAR](https://archive.ics.uci.edu/dataset/240/human+activity+recognition+using+smartphones) | 10,299 | 6 |
+| [ISOLET](https://archive.ics.uci.edu/dataset/54/isolet) | 7,797 | 26 |
+| [Spambase](https://archive.ics.uci.edu/dataset/94/spambase) | 4,601 | 2 |
+
+### EXP-21 — Visual classification
+
+| Dataset (click to access) | Samples | Classes |
+| --- | ---: | ---: |
+| [BreastMNIST](https://zenodo.org/records/5208230) | 780 | 2 |
+| [CIFAR-10](https://www.cs.toronto.edu/~kriz/cifar.html) | 60,000 | 10 |
+| [CIFAR-100](https://www.cs.toronto.edu/~kriz/cifar.html) | 60,000 | 100 |
+| [Fashion-MNIST](https://github.com/zalandoresearch/fashion-mnist) | 70,000 | 10 |
+| [MNIST](https://github.com/cvdfoundation/mnist) | 70,000 | 10 |
+
+### EXP-22 — Scalar regression
+
+| Dataset (click to access) | Samples | Classes |
+| --- | ---: | ---: |
+| [Appliances Energy Prediction](https://archive.ics.uci.edu/dataset/374/appliances+energy+prediction) | 19,735 | Continuous |
+| [Superconductivity](https://archive.ics.uci.edu/dataset/464/superconductivty+data) | 21,263 | Continuous |
+
+### EXP-23 — Competing regularizers
+
+This phase reuses four tasks: [MADELON](https://archive.ics.uci.edu/dataset/171/madelon), [MNIST](https://github.com/cvdfoundation/mnist), [Spambase](https://archive.ics.uci.edu/dataset/94/spambase), and [Superconductivity](https://archive.ics.uci.edu/dataset/464/superconductivty+data). Ten regularizer configurations are evaluated with three selected fits per task and configuration (120 selected evaluations). These are not four additional independent datasets.
+
+### Synthetic diagnostics
+
+Synthetic feature-recovery, subspace and sample-size diagnostics use generated data rather than external datasets. Generator code and configurations will be supplied with the implementation.
+
+### Data preparation and access
+
+Counts refer to the prepared cohorts in the manuscript, before boundary embargoes where applicable. ARCENE and MADELON use labeled challenge partitions. MNIST and Fashion-MNIST use flattened pixels; CIFAR-10, CIFAR-100 and BreastMNIST use frozen DINOv2 representations. Exact FESL split manifests, fitted transforms and preparation scripts are planned for the reproducibility release. Provider access, licensing and citation requirements apply; upstream data links do not establish identical historical preprocessing or split membership.
 
 ## Performance
 
